@@ -1,0 +1,38 @@
+# 实验 v3：深结合 = v2 SASS + 拓扑引导门控 + 随堂测验桥监督 + 细分支加权
+# 判定标准：clDice > 0.8408（单用 v2 SASS），断裂差收窄
+data:
+  root: "E:/code/实训/DeepCrack"
+  train_list: "E:/code/实训/crack_seg/data/train_ext.txt"
+  val_list: "E:/code/实训/DeepCrack/test.txt"
+  img_size: 256
+  num_workers: 0
+  pin_memory: false
+model:
+  arch: "unet_sass_v3"
+  in_channels: 3
+  out_channels: 1
+  base_channels: 16
+loss:
+  bce_weight: 1.0
+  dice_weight: 1.0
+  use_bridge: true          # 主桥监督（期末）保持
+  bridge_weight: 0.02
+  use_cldice: false
+  aux_quiz_weight: 0.3      # 【v3招数二】随堂测验权重
+  thin_weighted: true       # 【v3细分支加权】裂纹像素x3、骨架像素x8
+  crack_weight: 3.0
+  skeleton_weight: 8.0
+train:
+  epochs: 30
+  batch_size: 4
+  lr: 0.001
+  weight_decay: 0.0001
+  device: "cpu"
+  seed: 42
+  log_every: 20
+  val_every: 1
+  save_best: true
+refine:
+  use_mcr: false
+output:
+  dir: "E:/code/实训/crack_seg/outputs"

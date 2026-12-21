@@ -1,0 +1,53 @@
+# 实验 v4b：修正 v4 的编码器语义——中层特征从已过浅层扫描的 e2 重算
+# 其余（数据、训练轮数、损失权重、种子）与 v4 完全一致，用于单独验证结构修正的效果
+data:
+  root: "E:/code/实训/DeepCrack"
+  train_list: "E:/code/实训/crack_seg/data/train_ext.txt"
+  val_list: "E:/code/实训/DeepCrack/test.txt"
+  img_size: 256
+  num_workers: 0
+  pin_memory: false
+  # 分叉标签：聚类合并相邻候选点 / 生成高斯软热力图（默认关闭，保持旧结果可复现）
+  junction_cluster: false
+  junction_soft: false
+model:
+  arch: "unet_sass_v4b"
+  in_channels: 3
+  out_channels: 1
+  base_channels: 16
+  # 分叉引导强度，排序键 p_norm - junction_guidance_weight * J
+  junction_guidance_weight: 0.6
+  # 浅层扫描路数：1=主方向，2=+垂直，3=+分叉中心
+  num_branches: 3
+  # 对照实验：用真值分叉图代替中层预测的热力图
+  oracle_guidance: false
+  # 记录门控权重与三路输出余弦相似度到 *_diagnostics.csv
+  diagnose: false
+loss:
+  bce_weight: 1.0
+  dice_weight: 1.0
+  use_bridge: true
+  bridge_weight: 0.02
+  use_cldice: false
+  aux_quiz_weight: 0.2
+  use_aux_cldice: true
+  aux_cldice_weight: 0.3
+  junction_weight: 0.2
+  junction_pos_weight: 5.0
+  thin_weighted: true
+  crack_weight: 3.0
+  skeleton_weight: 8.0
+train:
+  epochs: 30
+  batch_size: 4
+  lr: 0.001
+  weight_decay: 0.0001
+  device: "cpu"
+  seed: 42
+  log_every: 20
+  val_every: 1
+  save_best: true
+refine:
+  use_mcr: false
+output:
+  dir: "E:/code/实训/crack_seg/outputs"

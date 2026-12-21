@@ -1,0 +1,46 @@
+data:
+  root: E:/code/实训/DeepCrack
+  train_list: E:/code/实训/crack_seg/data/train_ext.txt
+  val_list: E:/code/实训/DeepCrack/test.txt
+  img_size: 256
+  num_workers: 0
+  pin_memory: false
+  junction_cluster: true
+  junction_soft: false
+model:
+  arch: unet_sass_v4b
+  in_channels: 3
+  out_channels: 1
+  base_channels: 16
+  junction_guidance_weight: 0.6
+  num_branches: 3
+  oracle_guidance: false
+  diagnose: true
+loss:
+  bce_weight: 1.0
+  dice_weight: 1.0
+  use_bridge: true
+  bridge_weight: 0.02
+  use_cldice: false
+  aux_quiz_weight: 0.2
+  use_aux_cldice: true
+  aux_cldice_weight: 0.3
+  junction_weight: 0.2
+  junction_pos_weight: 5.0
+  thin_weighted: true
+  crack_weight: 3.0
+  skeleton_weight: 8.0
+train:
+  epochs: 30
+  batch_size: 4
+  lr: 0.001
+  weight_decay: 0.0001
+  device: cpu
+  seed: 42
+  log_every: 20
+  val_every: 1
+  save_best: true
+refine:
+  use_mcr: false
+output:
+  dir: E:/code/实训/crack_seg/outputs

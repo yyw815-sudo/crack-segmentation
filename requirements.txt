@@ -1,0 +1,14 @@
+# 裂缝分割项目依赖
+# CPU 版 PyTorch 需单独安装（见 README），其余用清华镜像一次装齐：
+#   pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+numpy>=1.24
+Pillow
+opencv-python-headless
+scikit-image
+scipy
+matplotlib
+tqdm
+PyYAML
+scikit-learn
+# torch / torchvision 走 CPU 专用源：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu

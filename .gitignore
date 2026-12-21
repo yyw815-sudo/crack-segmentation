@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 数据集与模型权重（体积过大，不入库；见 README 的"数据准备"）
+data/*/
+data/*.txt
+!data/dataset.py
+!data/skeleton.py
+*.pth
+*.pt
+*.ckpt
+
+# 训练过程产物
+outputs/
+logs/
+_smoke*/
+*.log
+
+# 编辑器 / 系统
+.workbuddy/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

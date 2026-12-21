@@ -1,0 +1,33 @@
+# 实验3：+结构感知扫描 SASS（核心创新）——改 arch，不打开桥
+data:
+  root: "E:/code/实训/DeepCrack"
+  train_list: "E:/code/实训/DeepCrack/train.txt"
+  val_list: "E:/code/实训/DeepCrack/test.txt"
+  img_size: 256
+  num_workers: 0
+  pin_memory: false
+model:
+  arch: "unet_mamba_sass"
+  in_channels: 3
+  out_channels: 1
+  base_channels: 16
+loss:
+  bce_weight: 1.0
+  dice_weight: 1.0
+  use_bridge: false
+  bridge_weight: 0.02
+  use_cldice: false
+train:
+  epochs: 15
+  batch_size: 4
+  lr: 0.001
+  weight_decay: 0.0001
+  device: "cpu"
+  seed: 42
+  log_every: 20
+  val_every: 1
+  save_best: true
+refine:
+  use_mcr: false
+output:
+  dir: "E:/code/实训/crack_seg/outputs"

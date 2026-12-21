@@ -1,0 +1,53 @@
+# ============================================================
+# 裂缝分割项目配置文件
+# 所有超参数集中在这里，改实验只改这个文件，不动代码
+# ============================================================
+
+# 数据集根目录（实验二生成的 train.txt/test.txt 所在处）
+data:
+  root: "E:/code/实训/DeepCrack"
+  train_list: "E:/code/实训/DeepCrack/train.txt"
+  val_list: "E:/code/实训/DeepCrack/test.txt"
+  img_size: 256          # 输入图像统一缩放到的尺寸（CPU 训练用 256）
+  num_workers: 0         # CPU 环境建议 0；有多核可设 2~4
+  pin_memory: false
+
+# 模型配置
+model:
+  # 主干类型：
+  #   'unet'        -> 纯 CNN 基线（先跑通它）
+  #   'unet_mamba'  -> U-Net + Mamba 长距离建模（老师方向）
+  #   'unet_mamba_sass' -> 再加结构感知蛇形扫描（你的创新）
+  arch: "unet"
+  in_channels: 3
+  out_channels: 1
+  base_channels: 16      # 通道基数，CPU 训练建议 16~32
+
+# 损失函数配置（老师方向：主分割 + 桥损失保连通）
+loss:
+  bce_weight: 1.0
+  dice_weight: 1.0
+  # ===== 你的创新开关：拓扑连通监督 =====
+  use_bridge: false      # 是否启用骨架/桥损失（老师 TPCS 核心）
+  bridge_weight: 0.02    # 老师论文里的权重
+  use_cldice: false      # 是否启用 clDice（另一种拓扑损失，可选）
+
+# 训练配置
+train:
+  epochs: 15
+  batch_size: 4
+  lr: 0.001
+  weight_decay: 0.0001
+  device: "cpu"          # 无 GPU 就保持 cpu
+  seed: 42
+  log_every: 20
+  val_every: 1
+  save_best: true
+
+# 老师 MCR 模块开关（粗到精边界修正，进阶）
+refine:
+  use_mcr: false         # 先关掉跑通基线，再打开做消融
+
+# 输出目录
+output:
+  dir: "E:/code/实训/crack_seg/outputs"
